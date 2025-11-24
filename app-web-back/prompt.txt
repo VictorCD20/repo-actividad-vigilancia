@@ -1,0 +1,413 @@
+Vamos a redefinir el objetivo y las rutas del proyecto lo que quiero que hagas es que generes un backend en express, que haras crearas carpetas de modelos, controladores, rutas, middelware, que se hará
+serán 3 usuarios, cada usaurio diferentes comportamientos:
+Perfecto, Víctor.
+Ahora sí te voy a generar **EL FLUJO COMPLETO Y PROFESIONAL DE TODA LA APP**, con cada rol, cada comportamiento y cada interacción basada en:
+
+### ✔ Tu base de datos real
+
+### ✔ Tus requerimientos funcionales (RF-01 al RF-10)
+
+### ✔ Tu backend Express
+
+### ✔ Tu arquitectura de roles: **ADMIN – SUPERVISOR – GUARDIA**
+
+### ✔ Tu panel web + tu app móvil
+
+Este documento es el **flujo oficial** del sistema SEGCDMX.
+
+---
+
+# ⭐ **FLUJO COMPLETO DEL SISTEMA SEGCDMX (ADMIN – SUPERVISOR – GUARDIA)**
+
+---
+
+# 🟥 **🔵 ROL 1: ADMINISTRADOR (ADMIN)**
+
+**Acceso:** vía web
+**Login:**
+
+* email: [admin@gmail.com](mailto:admin@gmail.com)
+* password: admin1234
+
+El administrador es el **dueño del sistema** y controla la estructura comercial.
+
+---
+
+## 🔹 **FUNCIONES DEL ADMIN**
+
+### 1️⃣ **Gestionar Empresas (clientes) – RF-05**
+
+El admin puede:
+
+* Crear empresas/cliente
+* Editar empresa
+* Eliminar empresa
+* Ver lista de clientes
+* Registrar un sitio por empresa
+
+Cada empresa puede tener:
+
+* Nombre
+* Contacto
+* Teléfono
+* Email
+* Sitios asociados
+
+---
+
+### 2️⃣ **Gestionar Supervisores**
+
+El admin puede:
+
+* Crear supervisores
+* Asignarlos a una empresa y sitio
+* Editarlos
+* Desactivarlos
+* Ver supervisores existentes
+
+Supervisores dependen de empresas creadas por admin.
+
+---
+
+### 3️⃣ **Ver Reportes Globales**
+
+Admin puede:
+
+* Ver todos los incidentes del sistema
+* Ver rondas realizadas
+* Ver turnos globales
+* Ver inventario general
+* Generar reportes generales
+
+---
+
+### 4️⃣ **Configurar permisos**
+
+El admin puede:
+
+* Activar o desactivar un supervisor
+* Cambiar contraseña
+* Dar de baja guardias a solicitud del supervisor
+
+---
+
+# 🟦 **🟣 ROL 2: SUPERVISOR**
+
+**Acceso:** Vía web (Dashboard Supervisor)
+
+El supervisor administra GUARDIAS y la operación diaria.
+
+---
+
+## 🔹 **FUNCIONES DEL SUPERVISOR**
+
+### 1️⃣ **Crear Guardias**
+
+Supervisor puede:
+
+* Crear guardias por sitio
+* Asignarles una contraseña
+* Activarlos / desactivarlos
+* Editar su información
+
+---
+
+### 2️⃣ **Asignación Automática de Turnos – RF-01**
+
+El supervisor puede:
+
+* Crear turnos para guardias
+* Ver disponibilidad
+* Evitar doble asignación (validado por BD)
+* Asignar guardia → sitio → horario
+
+---
+
+### 3️⃣ **Gestionar Rondas – RF-09**
+
+Puede:
+
+* Crear rondas (rutas)
+* Añadir checkpoints (QR o NFC)
+* Ordenar puntos
+* Asignar ronda a turno
+
+---
+
+### 4️⃣ **Ver Seguimiento en Tiempo Real – RF-03**
+
+El supervisor puede ver:
+
+* GPS de guardias
+* Velocidad
+* Nivel de batería del móvil
+* Historial de puntos
+
+Mapa en tiempo real con actualización < 15s.
+
+---
+
+### 5️⃣ **Gestionar Incidentes – RF-02 + RF-08 + RF-07**
+
+Supervisor puede:
+
+* Ver incidentes registrados por guardias
+* Recibir alertas de:
+
+  * Botón de pánico
+  * IA (intrusión detectada)
+* Revisar fotos/video
+* Marcar incidente como:
+
+  * en revisión
+  * resuelto
+
+---
+
+### 6️⃣ **Despliegue de dron – RF-06**
+
+En incidentes de alta prioridad:
+
+* Supervisor puede enviar dron
+* Ver transmisión en vivo
+* Guardar captura si es necesario
+
+*(Esto es conceptual. Depende de hardware real.)*
+
+---
+
+### 7️⃣ **Gestionar Inventario – RF-04**
+
+Supervisor puede:
+
+* Registrar equipo
+* Asignar a guardia
+* Confirmar devolución
+* Ver reportes de auditoría al cierre de turno
+
+Equipo incluye:
+
+* radios, armas, chalecos, celulares, linternas, etc.
+
+---
+
+### 8️⃣ **Chat seguro – RF-10**
+
+Supervisor puede:
+
+* Crear canales por sitio o turno
+* Enviar mensajes cifrados
+* Ver participantes
+
+Guardias solo ven canales donde participan.
+
+---
+
+# 🟩 **🟢 ROL 3: GUARDIA (APP MÓVIL)**
+
+**Acceso:** Vía APP móvil (pantallas stitch o react-native)
+
+El guardia es el operador en campo y ejecuta las actividades del día.
+
+---
+
+## 🔹 **FUNCIONES DEL GUARDIA**
+
+### 1️⃣ **Ver turnos asignados – RF-01**
+
+El guardia puede:
+
+* Ver horario de turno
+* Ver sitio asignado
+* Ver supervisor asignado
+
+---
+
+### 2️⃣ **Registro de Incidentes – RF-02**
+
+Guardia puede:
+
+* Registrar descripción
+* Adjuntar hasta:
+
+  * 5 fotos
+  * 1 video de 30 segundos
+* GPS automático
+* Señalar prioridad
+
+---
+
+### 3️⃣ **Uso del Botón de Pánico – RF-08**
+
+Al presionarlo:
+
+* Se envía alerta a supervisor
+* Se activa grabación de audio y video
+* Enviar ubicación en tiempo real
+* Se guarda registro instantáneo
+
+---
+
+### 4️⃣ **Seguimiento GPS Automático – RF-03**
+
+* App envía cada 10–15s:
+
+  * lat/lng
+  * speed
+  * battery level
+
+Supervisor puede ver ruta en mapa.
+
+---
+
+### 5️⃣ **Rondas de Vigilancia – RF-09**
+
+Guardia:
+
+* Inicia ronda
+* Recorre checkpoints
+* Escanea QR / lee NFC
+* App registra:
+
+  * hora exacta
+  * GPS
+  * validez (antifraude)
+
+Si está lejos del checkpoint → marca fraude.
+
+---
+
+### 6️⃣ **Inventario asignado – RF-04**
+
+Guardia puede ver:
+
+* Equipo asignado
+* Confirmar recepción
+* Confirmar devolución
+
+---
+
+### 7️⃣ **Chat Seguro – RF-10**
+
+Guardia puede:
+
+* Enviar mensajes
+* Ver alertas
+* Recibir instrucciones
+
+Solo en canales donde esté incluido.
+
+---
+
+# 🟦 **FLUJO GLOBAL DEL SISTEMA COMPLETO**
+
+---
+
+# 🚀 **INICIO**
+
+### 1. Admin entra → crea empresas y supervisores
+
+### 2. Supervisor entra → crea guardias
+
+### 3. Supervisor asigna turnos
+
+### 4. Guardia inicia turno desde la app
+
+### 5. Guardia envía GPS cada 10–15s
+
+### 6. Supervisor recibe ubicación en panel web
+
+### 7. Guardia hace rondas (QR / NFC)
+
+### 8. Guardia genera incidentes (fotos + video)
+
+### 9. Sistema IA detecta intrusiones
+
+### 10. Supervisor revisa, clasifica y cierra incidentes
+
+### 11. Supervisor asigna y recibe inventario
+
+### 12. Chat seguro para comunicación
+
+### 13. Admin puede ver todo en reportes
+
+ESTO SERIA EL FLUJO DE LA APLICAICON, AHORA en base a esto elabora las carpetas y los archivos de la base de datos, pero ojo, la parte de guardia, es función móvil, 
+LATAFORMA WEB (ADMIN + SUPERVISOR)
+Tecnología: React + Express + PostgreSQL (Supabase)
+
+La web es para personas que administran, NO para guardias operativos.
+
+Usuarios que usan la web:
+
+ADMIN
+
+SUPERVISOR
+
+🟦 FUNCIONALIDADES WEB (ADMIN)
+🟥 ADMIN SOLO WEB
+Función	RF	Web / Móvil
+Login del administrador	—	WEB
+Crear empresas (clientes)	RF-05	WEB
+Crear sitios para cada cliente	RF-05	WEB
+Crear supervisores	—	WEB
+Ver reportes globales	RF-05	WEB
+Revisar incidentes globales	RF-02 / RF-07	WEB
+Ver rondas globales	RF-09	WEB
+Ver inventario general	RF-04	WEB
+Activar/desactivar usuarios	—	WEB
+
+➡ Admin NUNCA usa la app móvil.
+➡ Admin controla la estructura del sistema.
+
+🟩 FUNCIONALIDADES WEB (SUPERVISOR)
+🟦 SUPERVISOR SOLO WEB (Dashboard)
+Función	RF	Web / Móvil
+Login de supervisor	—	WEB
+Crear guardias	—	WEB
+Crear turnos para guardias	RF-01	WEB
+Ver disponibilidad de guardias	RF-01	WEB
+Crear rondas de vigilancia	RF-09	WEB
+Crear checkpoints	RF-09	WEB
+Ver mapa en tiempo real	RF-03	WEB
+Ver incidentes	RF-02	WEB
+Recibir alertas de pánico	RF-08	WEB
+Recibir alertas IA (intrusión perimetral)	RF-07	WEB
+Enviar dron a un punto	RF-06	WEB
+Gestionar inventario	RF-04	WEB
+Chat seguro (solo supervisor)	RF-10	WEB
+
+➡ Supervisor usa SOLO web.
+➡ NUNCA usa la app móvil.
+
+🟧 PLATAFORMA MÓVIL (GUARDIA)
+Tecnología: React Native / Expo / Stitch (tu diseño)
+
+La app móvil es solo para guardias operativos.
+
+Usuarios que usan la app móvil:
+
+GUARDIAS
+
+🟦 FUNCIONALIDADES MÓVILES (GUARDIA)
+Función	RF	Web / Móvil
+Login del guardia	—	MÓVIL
+Ver turno asignado	RF-01	MÓVIL
+Registrar incidentes + fotos/video	RF-02	MÓVIL
+Envío GPS automático (cada 10–15 s)	RF-03	MÓVIL
+Iniciar ronda asignada	RF-09	MÓVIL
+Escanear QR o NFC	RF-09	MÓVIL
+Ver checkpoints completados	RF-09	MÓVIL
+Recibir inventario	RF-04	MÓVIL
+Confirmar devolución	RF-04	MÓVIL
+Botón de pánico	RF-08	MÓVIL
+Chat seguro	RF-10	MÓVIL
+
+➡ Guardias NO usan la web.
+➡ Son 100% móviles.
+
+🟥 RESUMEN CLARO Y DEFINITIVO
+Rol	Plataforma	Funciones principales
+Admin	WEB	Clientes, sitios, supervisores, reportes, control global
+Supervisor	WEB	Guardias, turnos, rondas, incidentes, inventario, GPS, chat
+Guardia	APP MÓVIL	Turnos, GPS, rondas, incidentes, pánico, chat, inventario
+esto es la parte de que es móvil y móvil, quiero que tengas en cuenta que vamos a hacer el back para los dos para que cuando conecte el servidor o inicie el servidor puedo empezar a conectar con guardia que será en una app móvil en mi celular y la web para darle seguimiento al móvil y que se actualice al mismo tiempo de que aparezca una solicitud
